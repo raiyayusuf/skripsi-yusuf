@@ -1,0 +1,360 @@
+============================================================
+KUNCI JAWABAN LABSHEET 1 - 7
+TRAINER KIT MULTI SENSOR BERBASIS ARDUINO UNO
+KHUSUS MENTOR (JANGAN DIBAGIKAN KE PESERTA DIDIK)
+============================================================
+
+CARA PAKAI:
+- Setiap labsheet berisi: A. Kunci Analisis, B. Kunci Tabel Pengamatan, C. Kunci Diskusi, D. Catatan Mentor.
+- [CONTOH] = Nilai ilustrasi. GANTI dengan hasil ukur pada trainer kit sebenarnya sebelum dipakai menilai.
+- [UKUR] = Nilai wajib diukur sendiri dulu (lihat Catatan Mentor tiap labsheet).
+- [REVISI] = Soal atau kode pada labsheet perlu diperbaiki agar sesuai dengan kunci ini.
+- Kunci disusun mengikuti labsheet versi terbaru (78 halaman).
+
+
+============================================================
+LABSHEET 1 - DASAR ARDUINO & OUTPUT DIGITAL (LED & RGB LED)
+============================================================
+
+A. KUNCI ANALISIS
+------------------------------------------------------------
+Percobaan 1 (ubah delay(1000) menjadi delay(500)):
+- LED berkedip 2 kali lebih cepat.
+- LED menyala 0,5 detik dan mati 0,5 detik. Satu siklus menjadi 1 detik (sebelumnya 2 detik).
+- Kesimpulan: nilai delay() menentukan lama LED menyala dan mati; makin kecil delay, makin cepat kedipannya.
+
+Percobaan 2 (mengubah urutan menjadi pin 6 -> pin 2):
+- LED menyala bergantian dengan urutan terbalik.
+- Sesuai tabel koneksi (White D2, Blue D3, Green D4, Yellow D5, Red D6): Merah -> Kuning -> Hijau -> Biru -> Putih.
+- Kesimpulan: urutan nyala LED ditentukan oleh urutan perintah di program, bukan oleh kabelnya. Kabel tidak perlu diubah.
+- [REVISI] Komentar kode (halaman 12) menulis "LED Merah (Pin 3)", "Kuning (Pin 4)", "Hijau (Pin 5)", "Biru (Pin 6)". Tabel koneksi (halaman 11) menyambung Blue ke D3, Green D4, Yellow D5, Red D6. Samakan salah satunya.
+
+Percobaan 3 (ubah salah satu analogWrite menjadi 128):
+- Warna menjadi lebih redup (kecerahan sekitar setengah).
+- 128 dari 255 = sekitar 50% duty cycle.
+- Contoh: pinR = 128 saat warna merah -> merah lebih redup.
+- Contoh: pinG = 128 saat warna kuning (R 255 + G 255) -> warna bergeser menjadi oranye, karena hijaunya berkurang.
+
+B. KUNCI TABEL PENGAMATAN
+------------------------------------------------------------
+| No | Percobaan   | Kondisi / Nilai                    | Hasil / Output (KUNCI)                        |
+|----|-------------|------------------------------------|-----------------------------------------------|
+| 1  | Percobaan 1 | digitalWrite(pinLED, HIGH) Pin 2   | LED Putih menyala (pin 2 bertegangan 5 V)     |
+| 2  | Percobaan 1 | digitalWrite(pinLED, LOW) Pin 2    | LED Putih mati (pin 2 bertegangan 0 V)        |
+| 3  | Percobaan 2 | Urutan manual pin 2 -> 6           | Putih -> Biru -> Hijau -> Kuning -> Merah     |
+| 4  | Percobaan 2 | Urutan manual pin 6 -> 2           | Merah -> Kuning -> Hijau -> Biru -> Putih     |
+| 5  | Percobaan 3 | analogWrite(pinR, 255)             | LED RGB menyala merah terang                  |
+| 6  | Percobaan 3 | analogWrite(pinR,255) & (pinG,255) | LED RGB menyala kuning (campuran merah + hijau)|
+
+C. KUNCI DISKUSI
+------------------------------------------------------------
+1. Mengapa LED bisa menyala dan mati bergantian? Peran delay()?
+   - Program mengirim HIGH (LED menyala) lalu LOW (LED mati) secara berulang di dalam loop().
+   - delay(1000) menahan program selama 1000 milidetik (1 detik) sehingga kondisi HIGH atau LOW bertahan sebelum perintah berikutnya dijalankan.
+   - Tanpa delay(), LED berganti sangat cepat sehingga mata melihatnya menyala terus.
+
+2. Perbedaan digitalWrite() dan analogWrite()?
+   - digitalWrite(): hanya dua keadaan, HIGH (5 V) atau LOW (0 V), dapat dipakai di semua pin digital.
+   - analogWrite(): menghasilkan sinyal PWM dengan nilai 0 - 255 (0% - 100% duty cycle), hanya di pin bertanda ~ (D3, D5, D6, D9, D10, D11). Dipakai untuk mengatur kecerahan atau warna.
+   - Catatan: analogWrite() bukan tegangan analog murni, melainkan PWM.
+
+3. Mengapa tiap LED ditulis satu per satu? Kekurangannya untuk 100 LED?
+   - Karena pada labsheet ini belum dipelajari array dan perulangan, sehingga tiap LED ditulis manual.
+   - Kekurangan: untuk 100 LED butuh ratusan baris (3 baris per LED), program panjang, mudah salah ketik, sulit diubah, dan lama dibuat.
+   - Solusinya (materi berikutnya): array dan perulangan for.
+
+4. Mengapa pin LED RGB harus bertanda tilde (~)?
+   - Karena warna dicampur dengan PWM (analogWrite, nilai 0 - 255).
+   - Hanya pin ~ yang punya fitur PWM (D3, D5, D6, D9, D10, D11).
+   - Pada pin non-PWM, analogWrite() hanya menghasilkan HIGH (nilai >= 128) atau LOW (nilai < 128), sehingga warna campuran dan tingkat kecerahan tidak bisa diatur.
+
+D. CATATAN MENTOR
+------------------------------------------------------------
+- [REVISI] Halaman 13: "Hubungkan LED Indikator..." pada Percobaan 3 seharusnya "LED RGB".
+- [REVISI] Percobaan 1 belum ada langkah "Cabut kabel USB" sebelum wiring (padahal Keselamatan Kerja mewajibkannya).
+- Pastikan label pin Blok 4 dibaca langsung (urutan B, G, R, GND).
+
+
+============================================================
+LABSHEET 2 - INPUT DIGITAL & KELUARAN SUARA (PUSH BUTTON + BUZZER)
+============================================================
+
+A. KUNCI ANALISIS
+------------------------------------------------------------
+Percobaan 1 (mengapa INPUT_PULLUP, bukan INPUT biasa?):
+- Pin dengan mode INPUT biasa yang tidak terhubung ke apa pun berada dalam kondisi mengambang (floating): nilainya acak dan berubah-ubah karena noise.
+- INPUT_PULLUP mengaktifkan resistor internal (sekitar 20 - 50 kilo-ohm) yang menarik pin ke 5 V, sehingga kondisi normalnya HIGH. Saat tombol ditekan, pin terhubung ke GND dan menjadi LOW.
+- Jika memakai INPUT biasa: Serial Monitor menampilkan angka 0 dan 1 acak walaupun tombol tidak ditekan, kecuali dipasang resistor pull-up atau pull-down eksternal. (= Diskusi 1)
+
+Percobaan 2 (mengapa bunyi berbeda saat ditekan dan dilepas? fungsi tone() dan noTone()):
+- Saat ditekan: pin = LOW, kondisi if benar, tone(pinBuzzer, 1000) dijalankan sehingga buzzer berbunyi.
+- Saat dilepas: pin = HIGH, kondisi else dijalankan, noTone() menghentikan bunyi sehingga buzzer diam.
+- tone(pin, frekuensi): menghasilkan gelombang kotak pada frekuensi tertentu (Hz) sehingga buzzer pasif berbunyi.
+- noTone(pin): menghentikan gelombang tersebut. (= Diskusi 3)
+
+Percobaan 3 (mengapa else if, dan jika dua tombol bersamaan?):
+- else if membuat program hanya menjalankan satu kondisi, yaitu kondisi pertama yang benar (diperiksa dari atas ke bawah). Jika memakai if biasa terpisah, blok else terakhir akan memanggil noTone() setiap kali tombol terakhir tidak ditekan, sehingga nada tombol lain langsung terputus.
+- Jika dua tombol ditekan bersamaan, hanya tombol dengan urutan paling atas yang diproses (Pb1 lebih dulu daripada Pb2). (= Diskusi 5)
+
+B. KUNCI TABEL PENGAMATAN
+------------------------------------------------------------
+| No | Percobaan   | Kondisi Tombol     | Hasil Pengamatan (KUNCI)                          |
+|----|-------------|--------------------|---------------------------------------------------|
+| 1  | Percobaan 1 | Pb1 tidak ditekan  | Serial Monitor: "Status Tombol: 1"                |
+| 2  | Percobaan 1 | Pb1 ditekan        | Serial Monitor: "Status Tombol: 0"                |
+| 3  | Percobaan 2 | Pb1 tidak ditekan  | Buzzer diam                                       |
+| 4  | Percobaan 2 | Pb1 ditekan        | Buzzer berbunyi (1000 Hz) selama ditekan          |
+| 5  | Percobaan 3 | Pb1 ditekan        | Nada Do (262 Hz)                                  |
+| 6  | Percobaan 3 | Pb2 ditekan        | Nada Re (294 Hz), lebih tinggi dari Do            |
+| 7  | Percobaan 3 | Pb3 ditekan        | Nada Mi (330 Hz), lebih tinggi dari Re            |
+| 8  | Percobaan 3 | Pb4 ditekan        | Nada Fa (349 Hz), paling tinggi di antara empat nada |
+
+C. KUNCI DISKUSI
+------------------------------------------------------------
+1. Perbedaan INPUT_PULLUP dan INPUT? Mengapa INPUT_PULLUP?
+   - INPUT: pin hanya membaca. Tanpa resistor eksternal, pin mengambang dan nilainya tidak stabil.
+   - INPUT_PULLUP: pin membaca dengan resistor pull-up internal ke 5 V, jadi kondisi normal HIGH dan nilainya stabil.
+   - Dipakai karena Blok 2 hanya memiliki pin GND dan Pb1 - Pb4 (tanpa pin VCC dan resistor tambahan), sehingga hemat kabel dan komponen. Tombol cukup menyambung pin ke GND.
+
+2. Mengapa tidak ditekan = 1 (HIGH)? Mekanisme pull-up internal?
+   - Saat tombol tidak ditekan, jalur tombol terbuka. Pin D2 tersambung ke 5 V melalui resistor pull-up internal Arduino, sehingga terbaca HIGH (1).
+   - Saat tombol ditekan, pin tersambung langsung ke GND sehingga tegangannya turun ke sekitar 0 V dan terbaca LOW (0).
+   - Karena itu logikanya terbalik (active-low): ditekan = LOW.
+
+3. Perbedaan bunyi passive buzzer pada tone() dan noTone()?
+   - tone(): mengirim sinyal bolak-balik dengan frekuensi tertentu sehingga membran buzzer bergetar dan menghasilkan bunyi.
+   - noTone(): menghentikan sinyal tersebut sehingga buzzer diam.
+   - Buzzer pasif tidak berbunyi jika hanya diberi tegangan DC tetap (HIGH terus), karena butuh sinyal osilasi.
+
+4. Mengapa nada tiap tombol berbeda? Hubungan frekuensi dan nada?
+   - Tiap tombol memanggil tone() dengan frekuensi berbeda (262, 294, 330, 349 Hz).
+   - Frekuensi = jumlah getaran per detik. Makin besar frekuensi, makin tinggi nadanya; makin kecil, makin rendah nadanya.
+
+5. Jika Pb1 dan Pb2 ditekan bersamaan?
+   - Terdengar nada Do (262 Hz) saja. Struktur if - else if memeriksa Pb1 lebih dulu; karena kondisinya benar, kondisi lain (Pb2, dst.) dilewati.
+
+D. CATATAN MENTOR
+------------------------------------------------------------
+- Uji dulu jenis buzzer pada Blok 3. Jika bunyi tetap sama untuk semua nada pada Percobaan 3, kemungkinan buzzer bertipe aktif (low-level trigger). Kunci Percobaan 2 - 3 akan berbeda dan teori serta kode LS2 perlu disesuaikan.
+- [REVISI] Halaman 20: komentar kode patah baris ("internal" berdiri di baris sendiri) -> error saat Verify jika diketik.
+- Soal Analisis LS2 isinya sama dengan Diskusi 1, 3, dan 5. Pertimbangkan menjadikan Analisis berupa perintah modifikasi.
+
+============================================================
+LABSHEET 3 - AKTUATOR GERAK & TAMPILAN DATA (SERVO + LCD I2C)
+============================================================
+
+A. KUNCI ANALISIS
+------------------------------------------------------------
+Percobaan 1 (myservo.write(180) -> myservo.write(45)):
+- Poros servo berhenti pada posisi 45 derajat (antara kiri dan tengah). Urutan gerak menjadi 0 -> 90 -> 45.
+- Servo bergerak sesuai nilai sudut yang diperintahkan.
+- [REVISI] Kode memakai myservo.write(setSudut(180)), bukan myservo.write(180). Tulis soalnya "ubah setSudut(180) menjadi setSudut(45)", atau jelaskan fungsi setSudut() dahulu.
+
+Percobaan 2 (ubah teks menjadi nama dan kelas):
+- LCD menampilkan nama pada baris 1 dan kelas pada baris 2.
+- Setiap baris maksimal 16 karakter; kelebihannya tidak tampak.
+
+Percobaan 3 (fungsi lcd.clear()):
+- lcd.clear() menghapus seluruh tampilan dan mengembalikan kursor ke (0, 0).
+- Jika dihilangkan, karakter lama yang tidak tertimpa tetap tampil sehingga tulisan baru tercampur dengan sisa tulisan lama. (= Diskusi 4)
+
+B. KUNCI TABEL PENGAMATAN
+------------------------------------------------------------
+| No | Percobaan   | Kondisi / Nilai Program                     | Hasil Visual / Output (KUNCI)                 |
+|----|-------------|---------------------------------------------|-----------------------------------------------|
+| 1  | Percobaan 1 | myservo.write(0)                            | Poros berada di posisi 0 derajat (kiri)       |
+| 2  | Percobaan 1 | myservo.write(90)                           | Poros berada di posisi tengah                 |
+| 3  | Percobaan 1 | myservo.write(45)                           | Poros berada di antara kiri dan tengah        |
+| 4  | Percobaan 2 | lcd.print("Robot Inovasi")                  | Baris 1 "Robot Inovasi", baris 2 "GSE"        |
+| 5  | Percobaan 3 | Servo 0 derajat + lcd.print("Sudut: 0")     | Servo di kiri; LCD "Sudut: 0 (Kiri)"          |
+| 6  | Percobaan 3 | Servo 180 derajat + lcd.print("Sudut: 180") | Servo di kanan; LCD "Sudut: 180 (Kanan)" (terpotong) |
+- [REVISI] Teks "Sudut: 180 (Kanan)" dan "Sudut: 90 (Tengah)" masing-masing 18 karakter, sedangkan LCD hanya 16 kolom, sehingga yang tampil "Sudut: 180 (Kana" dan "Sudut: 90 (Tenga". Persingkat teks.
+
+C. KUNCI DISKUSI
+------------------------------------------------------------
+1. Perbedaan servo dan motor DC? Mengapa servo untuk presisi sudut?
+   - Motor DC biasa berputar terus selama diberi tegangan; arah dan kecepatan diatur tegangan, tetapi tidak mengetahui posisi porosnya.
+   - Servo berisi motor DC, gearbox, sensor posisi (potensiometer), dan rangkaian kontrol umpan balik. Servo berputar ke sudut tertentu (0 - 180 derajat) sesuai perintah dan menahan posisinya.
+   - Karena itu servo cocok untuk aplikasi presisi sudut, seperti lengan robot, kemudi, atau pintu.
+
+2. Mengapa pin D9 harus pin PWM (~)?
+   - [REVISI] Premis soal kurang tepat. Library Servo membuat sinyal kontrol sendiri (pulsa sekitar 1 - 2 ms setiap 20 ms) dengan timer, sehingga servo dapat dipasang di pin digital mana pun pada Arduino Uno. D9 dipilih hanya sebagai pilihan umum (pada Uno, library Servo memakai Timer1).
+   - Saran mengganti soal: "Sinyal apa yang dikirim Arduino ke servo, dan bagaimana lebar pulsa menentukan sudut?"
+   - Kunci: pulsa berulang tiap 20 ms; lebar pulsa sekitar 1 ms untuk 0 derajat, 1,5 ms untuk 90 derajat, 2 ms untuk 180 derajat (nilai tepat bergantung tipe servo).
+
+3. Fungsi lcd.init() dan lcd.backlight()? Kapan digunakan?
+   - lcd.init(): menyiapkan atau menginisialisasi LCD (konfigurasi komunikasi I2C dan mode tampilan). Tanpa ini layar tidak menampilkan teks.
+   - lcd.backlight(): menyalakan lampu latar agar teks terlihat.
+   - Keduanya dipanggil satu kali di setup(), sebelum mencetak teks apa pun.
+
+4. Mengapa teks bisa tertumpuk tanpa lcd.clear()?
+   - LCD menyimpan karakter terakhir pada tiap posisi; perintah print() hanya menimpa posisi yang ditulis.
+   - Jika teks baru lebih pendek daripada teks lama, sisa karakter lama masih tampil (contoh: "Sudut: 0 (Kiri)" tampil bersama sisa huruf dari "Sudut: 180 (Kanan)").
+   - lcd.clear() menghapus semuanya sebelum teks baru ditulis.
+
+D. CATATAN MENTOR
+------------------------------------------------------------
+- [REVISI] Fungsi setSudut() (180 - derajat) membalik arah dan belum dijelaskan di Dasar Teori. Tabel dan Analisis memakai write(0/90/45) tanpa setSudut. Pilih: hapus setSudut dan perbaiki posisi horn servo, atau jelaskan fungsinya dan samakan soal serta tabel.
+- [REVISI] Halaman 30: dua komentar patah baris ("fisik akrilik" dan "pin 9") -> error saat Verify jika diketik.
+- Servo dan LCD sama-sama 5 V: pasang melalui rail Project Board.
+
+============================================================
+LABSHEET 4 - SENSOR LINGKUNGAN & CUACA (LDR + RAIN DROP)
+============================================================
+
+A. KUNCI ANALISIS
+------------------------------------------------------------
+Percobaan 1 (nilai LDR saat gelap dan terang; hubungan dengan prinsip kerja LDR): (= Diskusi 2)
+- Nilai LDR berubah jelas antara gelap dan terang.
+- Prinsip: hambatan LDR turun saat cahaya terang dan naik saat gelap. Modul mengubah perubahan hambatan menjadi tegangan di AO, lalu dibaca analogRead() sebagai angka 0 - 1023.
+- Arah angka (naik atau turun saat gelap) bergantung rangkaian modul. [UKUR] Isi sesuai trainer: "Saat gelap nilai ____ (naik/turun)".
+
+Percobaan 2 (mengapa nilai berubah saat ditetesi air; konduktivitas): (= Diskusi 3)
+- Papan sensor punya jalur tembaga yang tidak saling tersambung.
+- Air menghantarkan listrik dan menjembatani jalur tersebut, sehingga hambatan antar jalur turun dan tegangan di AO berubah.
+- Makin banyak air, makin besar perubahan nilainya.
+- [UKUR] Arah angka (umumnya turun saat basah). Isi sesuai trainer.
+
+Percobaan 3 (ubah ldrGelap menjadi 500; apa yang berubah?):
+- Skala persen bergeser. Contoh perhitungan: dengan ldrGelap = 900 dan ldrTerang = 100, nilai 500 menghasilkan map(500, 900, 100, 0, 100) = 50%. Setelah ldrGelap = 500, nilai 500 menghasilkan 0%, dan nilai yang lebih gelap dari 500 ditahan constrain() pada 0%.
+- Kesimpulan: persentase menjadi tidak akurat. Kalibrasi harus memakai nilai hasil ukur yang sebenarnya.
+
+B. KUNCI TABEL PENGAMATAN
+------------------------------------------------------------
+Nilai di bawah adalah POLA yang diharapkan. [UKUR] angka sebenarnya.
+| No | Percobaan          | Kondisi                         | Hasil (KUNCI)                                    |
+|----|--------------------|---------------------------------|--------------------------------------------------|
+| 1  | Percobaan 1 (LDR)  | Ruangan normal                  | Nilai di antara nilai gelap dan terang [UKUR]    |
+| 2  | Percobaan 1 (LDR)  | Gelap (ditutup tangan)          | Nilai ekstrem satu sisi [UKUR] (contoh: ....)    |
+| 3  | Percobaan 1 (LDR)  | Terang (disorot senter)         | Nilai ekstrem sisi lain [UKUR] (contoh: ....)    |
+| 4  | Percobaan 1 (LDR)  | Saat gelap nilai naik / turun   | [UKUR] Tulis "naik" atau "turun"                 |
+| 5  | Percobaan 2 (Rain) | Papan sensor kering             | Nilai paling besar [UKUR] (contoh: mendekati 1000) |
+| 6  | Percobaan 2 (Rain) | Ditetesi 1 tetes air            | Nilai berubah sedikit [UKUR]                     |
+| 7  | Percobaan 2 (Rain) | Permukaan papan basah           | Nilai berubah paling jauh [UKUR]                 |
+| 8  | Percobaan 3        | LDR terang dan Rain kering      | Cahaya sekitar 100% ; Air sekitar 0%             |
+| 9  | Percobaan 3        | LDR gelap dan Rain basah        | Cahaya sekitar 0% ; Air sekitar 100%             |
+- Baris 8 - 9 bernilai demikian jika ldrGelap/ldrTerang dan rainKering/rainBasah diisi dengan hasil Percobaan 1 dan 2.
+
+C. KUNCI DISKUSI
+------------------------------------------------------------
+1. Perbedaan digitalRead() dan analogRead()?
+   - digitalRead(): membaca dua kondisi, HIGH (1) atau LOW (0). Contoh: push button, sensor PIR.
+   - analogRead(): membaca tegangan 0 - 5 V sebagai angka 0 - 1023 (ADC 10-bit) pada pin A0 - A5. Contoh: LDR, Rain Drop, MQ-6.
+
+2. Saat LDR gelap, nilai naik atau turun? (= Analisis P1)
+   - Jawab sesuai data trainer [UKUR].
+   - Penjelasan: gelap -> hambatan LDR membesar -> tegangan pada pembagi tegangan di modul berubah -> nilai analogRead berubah.
+
+3. Perubahan nilai Rain Drop saat makin basah? Mengapa air mengubah nilai? (= Analisis P2)
+   - Jawab sesuai data trainer [UKUR] (umumnya nilai turun).
+   - Air bersifat konduktif sehingga menurunkan hambatan antar jalur papan sensor.
+
+4. Mengapa perlu kalibrasi sebelum map()?
+   - Tiap modul dan kondisi ruangan punya nilai gelap/terang dan kering/basah yang berbeda; map() membutuhkan batas bawah dan batas atas yang sebenarnya.
+   - Jika diisi sembarangan, persentase tidak sesuai kenyataan (misalnya selalu 0% atau 100%, atau sensor terasa tidak sensitif).
+
+5. Fungsi constrain()? Dampak jika dihapus?
+   - constrain(x, 0, 100) menahan nilai x agar tetap di antara 0 dan 100.
+   - Tanpa constrain(), nilai sensor di luar rentang kalibrasi menghasilkan persen kurang dari 0 atau lebih dari 100 (misalnya -20% atau 130%), sehingga tampilan LCD tidak wajar.
+
+D. CATATAN MENTOR
+------------------------------------------------------------
+- [REVISI] Halaman 42 (Percobaan 3, tabel koneksi): Rain Drop AO tertulis A0, padahal sudah dipakai LDR dan kode memakai A1. Seharusnya A1.
+- [REVISI] Percobaan 3: langkah "Siapkan 4 nilai kalibrasi" (g) berada setelah langkah mengetik dan upload program (e - f). Pindahkan sebelum mengetik program.
+- Uji dulu LDR dan Rain Drop pada trainer asli untuk mengisi kolom [UKUR].
+- Soal Analisis P1 dan P2 sama dengan Diskusi 2 dan 3.
+
+============================================================
+LABSHEET 5 - SENSOR JARAK, GERAK & HALANGAN (ULTRASONIK + PIR + IR OBSTACLE)
+============================================================
+
+A. KUNCI ANALISIS
+------------------------------------------------------------
+Percobaan 1 (sensor diarahkan ke permukaan miring atau tidak rata):
+- Gelombang ultrasonik terpantul ke arah lain sehingga tidak kembali ke receiver, atau diserap (misalnya kain, busa).
+- Akibatnya pembacaan jarak salah, tidak stabil, atau melonjak. (= Diskusi 2)
+
+Percobaan 2 (perbedaan PIR dan Ultrasonik):
+- PIR: sensor pasif. Hanya menerima radiasi inframerah dari tubuh hangat yang bergerak. Hasilnya ada atau tidak ada gerakan (HIGH/LOW), tidak memberi jarak, dan tidak mendeteksi benda diam.
+- Ultrasonik: sensor aktif. Memancarkan gelombang suara dan menghitung waktu pantulannya, hasilnya jarak (cm) objek diam maupun bergerak. (= Diskusi 1)
+
+Percobaan 3 (mengapa IR Obstacle LOW saat ada halangan): (= Diskusi 4)
+- Modul IR memakai komparator dengan keluaran active-low.
+- Saat ada halangan, cahaya inframerah dipantulkan ke photodiode; arus photodiode naik sehingga tegangan melewati ambang pada komparator, dan keluaran OUT menjadi LOW (lampu indikator modul menyala).
+- Tanpa halangan, pantulan lemah dan keluaran HIGH.
+
+B. KUNCI TABEL PENGAMATAN
+------------------------------------------------------------
+| No | Percobaan   | Kondisi / Jarak            | Hasil Pengamatan (KUNCI)                                     |
+|----|-------------|----------------------------|--------------------------------------------------------------|
+| 1  | Percobaan 1 | Objek pada jarak 10 cm     | "Jarak: 10 cm" (selisih sekitar 1 - 2 cm masih wajar) [CONTOH] |
+| 2  | Percobaan 1 | Objek pada jarak 20 cm     | "Jarak: 20 cm" (selisih sekitar 1 - 2 cm masih wajar) [CONTOH] |
+| 3  | Percobaan 2 | Tidak ada pergerakan       | "Tidak Ada Gerakan."                                         |
+| 4  | Percobaan 2 | Ada pergerakan tangan      | "Gerakan Terdeteksi!" (bertahan beberapa detik setelah gerakan) |
+| 5  | Percobaan 3 | Tidak ada halangan         | Buzzer diam (keluaran IR = HIGH)                             |
+| 6  | Percobaan 3 | Ada halangan (tangan)      | Buzzer berbunyi (1000 Hz) dan LED indikator modul IR menyala |
+- [REVISI] Langkah f menyebut jarak 10, 20, dan 30 cm, tetapi tabel hanya punya baris 10 dan 20 cm. Tambah baris 30 cm atau kurangi langkahnya.
+
+C. KUNCI DISKUSI
+------------------------------------------------------------
+1. Perbedaan prinsip kerja Ultrasonik, PIR, IR Obstacle?
+   - Ultrasonik: aktif, memancarkan gelombang suara 40 kHz dan menghitung waktu pantul. Keluaran: jarak dalam angka.
+   - PIR: pasif, menerima radiasi inframerah tubuh yang bergerak dan mendeteksi perubahannya. Keluaran: ada atau tidak ada gerakan.
+   - IR Obstacle: aktif, memancarkan inframerah dengan LED IR dan membaca pantulannya dengan photodiode. Keluaran: ada atau tidak ada halangan di jarak dekat (jangkauan dapat diatur).
+
+2. Mengapa pembacaan ultrasonik berbeda dari penggaris?
+   - Faktor: kecepatan suara berubah menurut suhu dan kelembapan (program memakai nilai tetap 0,034 cm/us), sudut dan bentuk permukaan objek (miring, lunak, berbulu), penempatan awal penggaris dan sensor, pembulatan ke bilangan bulat (int), objek lain atau pantulan di sekitar sensor, serta jarak di luar jangkauan sensor.
+
+3. Mengapa PIR disebut "Passive"? PIR di ruangan sangat panas atau sangat dingin?
+   - Passive karena sensor tidak memancarkan energi, hanya menerima radiasi inframerah dari lingkungan.
+   - Ruangan sangat panas (mendekati suhu tubuh): perbedaan suhu tubuh dan latar belakang mengecil sehingga sensitivitas turun, gerakan sulit terdeteksi.
+   - Ruangan sangat dingin: perbedaan suhu besar sehingga sensor lebih peka. Perubahan suhu mendadak (AC, pemanas, sinar matahari) juga dapat memicu deteksi palsu.
+
+4. Mengapa IR Obstacle LOW saat ada halangan? (= Analisis P3)
+   - Lihat kunci Analisis Percobaan 3. Intinya: desain modul active-low; pantulan IR yang kuat mengubah keluaran komparator menjadi LOW.
+
+D. CATATAN MENTOR
+------------------------------------------------------------
+- [REVISI] Halaman 54: tabel koneksi Percobaan 3 tertulis "PIR (Blok 9)", seharusnya "IR (Blok 12)".
+- [REVISI] Halaman 54 - 55: komentar kode patah baris ("halangan" berdiri sendiri) -> error saat Verify jika diketik.
+- PIR butuh pemanasan sekitar 30 - 60 detik setelah dihidupkan; tambahkan catatan di Percobaan 2 agar siswa tidak menyangka sensornya rusak.
+- Soal Analisis Percobaan 3 sama dengan Diskusi 4.
+
+============================================================
+LABSHEET 6 - PEMANTAUAN LINGKUNGAN & PERINGATAN DINI (DHT22 + MQ-6 + FLAME)
+============================================================
+
+A. KUNCI ANALISIS
+------------------------------------------------------------
+Percobaan 1 (mengapa DHT22 butuh jeda minimal 2 detik):
+- Sensor memerlukan waktu untuk mengukur suhu dan kelembapan, memproses data, dan mengirim 40 bit data digital. Laju pembacaannya maksimal sekitar 0,5 Hz.
+- Jika dibaca terlalu sering, data bisa tidak diperbarui atau pembacaan gagal (NaN).
+
+Percobaan 2 (pola nilai Flame terhadap jarak api): (= Diskusi 3)
+- Makin dekat api, intensitas inframerah yang diterima makin besar, sehingga nilai analog makin kecil (pada modul ini). Makin jauh, nilai mendekati nilai tanpa api (besar).
+- Alasan: photodioda pada modul sensitif terhadap inframerah dari api; makin dekat sumber, arus photodioda makin besar dan tegangan AO turun.
+- [UKUR] Pastikan arah ini sesuai trainer.
+
+Percobaan 3 (mengapa operator OR):
+- Sistem peringatan dini harus aktif jika SALAH SATU bahaya (api, gas, atau suhu tinggi) terdeteksi.
+- Jika satu sensor mendeteksi bahaya dan sensor lain normal, kondisi OR tetap benar sehingga LED menyala, buzzer berbunyi, dan Serial Monitor menampilkan "STATUS: BAHAYA!".
+- Jika memakai AND, alarm baru aktif bila semua bahaya terjadi bersamaan, sehingga terlambat atau tidak berfungsi.
+
+B. KUNCI TABEL PENGAMATAN
+------------------------------------------------------------
+| No | Percobaan         | Kondisi Lingkungan          | Hasil Pengamatan (KUNCI)                                      |
+|----|-------------------|-----------------------------|---------------------------------------------------------------|
+| 1  | P1 (DHT22)        | Suhu ruangan normal         | Contoh: "Suhu: 28,5 C | Kelembapan: 65 %" [UKUR]              |
+| 2  | P1 (DHT22)        | Ditiup udara hangat         | Suhu naik beberapa derajat; kelembapan naik (uap napas) [UKUR] |
+| 3  | P2 (MQ-6)         | Udara bersih                | Nilai rendah dan stabil setelah pemanasan [UKUR]              |
+| 4  | P2 (MQ-6)         | Gas pemantik (tanpa api)    | Nilai naik jelas dibanding udara bersih [UKUR]                |
+| 5  | P2 (Flame)        | Api pada jarak 15 cm        | Nilai turun sedikit dari nilai tanpa api [UKUR]               |
+| 6  | P2 (Flame)        | Api pada jarak 10 cm        | Nilai lebih kecil dari jarak 15 cm [UKUR]                     |
+| 7  | P2 (Flame)        | Api pada jarak 5 cm         | Nilai paling kecil [UKUR]                                     |
+| 8  | Percobaan 3       | Api didekatkan (< batasApi) | LED merah menyala, buzzer berbunyi (1000 Hz), Serial: "STATUS: BAHAYA!" |
+- Pada baris 8, nilai analog Flame harus lebih kecil daripada batasApi (300). Sesuaikan batasApi dengan hasil baris 5 - 7.
+
+C. KUNCI DISKUSI
+------------------------------------------------------------
+1. Mengapa DHT22 butuh library, sedangkan MQ-6 dan Flame tidak?
+   - DHT22 mengirim data digital melalui satu kabel dengan protokol khusus yang pewaktuannya ketat (m
