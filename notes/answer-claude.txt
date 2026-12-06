@@ -1,0 +1,28 @@
+Bab V.B cuma nyebut 4 aktivitas, padahal labsheet ada 7.
+= ini di mana yah bree? ls atau di naskah? yang bener ls nya ada 7 kok, jabarkan tolong gw masih bingung
+
+LED di modul 4 warna, tapi Labsheet 1 pakai 5 LED (ada putih). Cek kondisi fisik alatnya.
+= yang bener ada 5 warna bree, ini di mana yang nyebut 4? nanti gw benerin
+
+Contoh while (Tabel 10) isinya kode for.
+= oiya ini belum gw benerin, nanti minta tolong benerin yah bree...
+
+Contoh else if (Tabel 7) baca suhu pakai analogRead, padahal DHT22 sensor digital.
+= ini sebenernya butuh contoh penggunaan else if doang sih, tapi codingan nya salah yah di bagian analogRead itu, karena dia DHT22 yah, nanti benerin
+
+"KT-026" harusnya KY-026, "Tabel 3.1" harusnya Tabel 4, dan kecepatan suara 334 m/s sebaiknya sekitar 343 m/s di suhu 20 °C.
+=KT udah gw benerin bree... tabel udah gw benerin, kecepatan juga udah gw benerin
+
+
+jadinya gw untuk uji kinerja itu ga pake bree...ini update terbaru nya dari gw
+
+terus untuk Tabel 4.10 Interval Kategori Kelayakan Berdasarkan Jumlah Butir apakah perlu bree?? gimana menurut lu? di farhan atau sheva aul apakah ada? atau lu itu ambil dari panduan skripsi? baru lihat soalnya gw
+
+bagian ini:
+Keterangan: aspek dengan 5 butir adalah Desain Tampilan, Kemanfaatan, dan Penyajian; 6 butir adalah Relevansi Materi, Bahasa, Kualitas Isi dan Tujuan, serta Penggunaan; 7 butir adalah Teknis; 8 butir adalah Kualitas Pembelajaran; 17 butir adalah total angket ahli media dan ahli materi; 20 butir adalah total angket peserta didik.
+apakah perlu di paragraf aja? ingat ini penelitian, skripsi, penulisannya harus benar, gw takut di serang dosen pas ujian besok
+
+mungkin beberapa template lu bisa ambil dari sheva atau farhan aul, kayak bagian hasil validasi ahli media dan materi, dan pengguna juga
+paham kan?
+
+oiyaa, responden peserta didik nya itu kalo gasalah gw pernah nyebut belum yah, di naskah, kayak nya 30 apa 32 yah, gw lupa, pokoknya antara 2 itu, bukan 20 kok bree.. nanti lu modif yah
