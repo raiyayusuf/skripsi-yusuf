@@ -1,0 +1,220 @@
+============================================================
+RANGKUMAN LENGKAP PROJECT SKRIPSI
+[Tanggal: 10 Desember 2026]
+============================================================
+
+============================================================
+1. STATUS TERAKHIR
+============================================================
+
+- Apa yang terakhir kita kerjakan/bahas?
+  -> Baru selesai ngerjain BAB IV (Hasil dan Pembahasan) dan BAB V (Keselamatan Kerja dan Perawatan Alat) untuk Buku Panduan.
+  -> Baru selesai nyusun Instrumen Validasi Ahli Materi (17 butir) dan Instrumen Validasi Ahli Media (17 butir) pake format standar UNY (Surat Permohonan, Surat Pernyataan, Kisi-Kisi, Angket).
+  -> Baru aja nge-fix narasi penempatan gambar untuk BAB IV (Gambar Stiker Tutup Koper, Gambar Under-board Wiring, dll).
+  -> Update stiker tutup dalam koper (menambahkan QR Code dan Peringatan K3 formal).
+
+- Sampai mana progress terakhir?
+  -> Naskah Skripsi: Draf BAB I s.d BAB IV udah jadi (masih pake data dummy). BAB V udah siap.
+  -> Media Pembelajaran: Buku Panduan Pengguna udah jadi (PDF), 7 Labsheet udah jadi (PDF), Stiker Koper udah didesain di Corel.
+  -> Instrumen: Instrumen Ahli Materi & Ahli Media udah siap cetak.
+  -> GitHub: Semua progress udah di-push ke repo skripsi-yusuf.
+
+- Apa yang lagi jadi fokus sekarang?
+  -> Menunggu ACC instrumen dari Pak Yuwono.
+  -> Nyebar instrumen ke Ahli Materi, Ahli Media, dan Siswa (mengambil data asli).
+  -> Mengganti angka dummy di BAB IV dengan data hasil validasi asli.
+  -> Ngerjain Instrumen Respons Siswa.
+
+
+============================================================
+2. YANG UDAH SELESAI
+============================================================
+
+[OK] Media Pembelajaran (Produk Fisik)
+     - Trainer Kit Multi Sensor berbasis Arduino Uno (10 sensor, 5 aktuator).
+     - Hardcase aluminium dengan sistem under-board wiring.
+     - Desain Color Zoning (Stiker K3 di tutup dalam koper).
+     - QR Code akses digital (Modul, Labsheet, Troubleshooting).
+
+[OK] Dokumen Pendukung (PDF & DOCX)
+     - Buku Panduan Pengguna (5 Bab, Glosarium, Daftar Pustaka).
+     - 7 Labsheet Praktikum (LS 1 s.d LS 7, total 20 percobaan).
+     - Catatan Pinout lengkap (notes/pinout-labsheet.txt).
+
+[OK] Instrumen Validasi (17 Butir)
+     - Instrumen Ahli Materi (Kisi-kisi, Angket, Surat Pernyataan).
+     - Instrumen Ahli Media (Kisi-kisi, Angket, Surat Pernyataan).
+
+[OK] Naskah Skripsi (Draf)
+     - BAB I: Latar Belakang, Identifikasi, Batasan, Rumusan, Tujuan, Manfaat.
+     - BAB II: Kajian Teori (Sensor, Aktuator, Arduino, dll).
+     - BAB III: Metode Penelitian (ADDIE) & Desain Uji Coba.
+     - BAB IV: Hasil Pengembangan (ADDIE), Spesifikasi Produk, Hasil Uji Coba (Blackbox, Ahli, Siswa), Revisi, Kajian Akhir, Keterbatasan (pake data dummy).
+     - BAB V: (Kerangka sudah ada).
+
+[OK] Referensi & Pembanding
+     - Skripsi Sheva (Swerve Drive).
+     - Skripsi Farhan (Virtual Smart Factory).
+     - Skripsi Aulia (Sensor Flex).
+     - Skripsi Fakhri (Instrumen Buku Ajar).
+     - Panduan Skripsi UNY 2023.
+
+[OK] Git & GitHub
+     - Setup repo, push berkala, dan ignore file temp.
+
+
+============================================================
+3. YANG BELUM SELESAI
+============================================================
+
+[ ] Instrumen: Bikin Instrumen Respons Siswa (20 butir).
+[ ] Pengambilan Data: Uji validasi ke Ahli & Siswa di GSE.
+[ ] BAB IV: Ganti data dummy (Tabel Validasi, Uji Reliabilitas) dengan data asli.
+[ ] BAB V: Naskah Skripsi (Simpulan, Implikasi, Saran).
+[ ] Daftar Pustaka: Nyusun daftar pustaka final (APA 7).
+[ ] Lampiran: Nyusun lampiran (Instrumen, Hasil Validasi, Dokumentasi).
+[ ] Abstrak & Abstract: Belum dibuat.
+[ ] Cover Skripsi: Belum dibuat.
+[ ] Konsul Dosen: Revisi naskah setelah validasi.
+
+
+============================================================
+4. KEPUTUSAN PENTING YANG UDAH DISEPAKATI
+============================================================
+
+- Metode: R&D ADDIE.
+- Mikrokontroler: Arduino Uno R3.
+- Fokus: Kelayakan (Ahli) + Respons (Siswa). BUKAN uji pengaruh hasil belajar.
+- Subjek: 30 Siswa (SMP-SMA), 2 Ahli Media, 2 Ahli Materi.
+- Sensor & Aktuator: 10 Sensor (LDR, PIR, MQ-6, dll) & 5 Aktuator (LED, Servo, LCD, dll).
+- Uji Kinerja: Dihapus. Cukup uji Blackbox (15 komponen) + verifikasi akurasi dasar (Ultrasonik & Servo) di paragraf narasi.
+- Passive Buzzer: Pake fungsi tone() (bukan digitalWrite).
+- Servo: Pake fungsi setSudut() (180 - derajat) buat kalibrasi mekanik.
+- RFID: Wajib pake pin 3.3V (bukan 5V).
+- Styling Naskah: Font Times New Roman, Spasi 2.0, Margin 4-3-4-3.
+
+
+============================================================
+5. IDENTITAS SKRIPSI
+============================================================
+
+- Nama: Raiya Yusuf Priatmojo
+- NIM: 22518244004
+- Prodi: Pendidikan Teknik Mekatronika
+- Fakultas: Teknik, UNY
+- Dosen: Dr. Yuwono Indro Hatmojo, S.Pd., M.Eng.
+- Judul: "Pengembangan Trainer Kit Multi Sensor Berbasis Arduino Uno sebagai Media Pembelajaran Sensor dan Aktuator di Global Solusi Edukasi" (FIX).
+
+
+============================================================
+6. KEPUTUSAN TEKNIS
+============================================================
+
+- Dimensi Koper: 29 cm x 20,5 cm x 9 cm (Hardcase Aluminium).
+- Pengkabelan: Under-board wiring + Label Pin Header (Blok 1-15).
+- Modul: 5 Bab (Pendahuluan, Teori, Pengenalan, K3, Prosedur).
+- Labsheet: 7 Judul (LS 1 s.d LS 7), 20 Percobaan.
+- Uji Reliabilitas: Pake SPSS (Cronbach's Alpha > 0.70).
+
+
+============================================================
+7. STRUKTUR SKRIPSI (FINAL)
+============================================================
+
+- BAB I: Pendahuluan (A-H).
+- BAB II: Kajian Pustaka (A-D).
+- BAB III: Metode Penelitian (A-G).
+- BAB IV: Hasil dan Pembahasan:
+  A. Hasil Pengembangan Produk (ADDIE).
+  B. Spesifikasi Produk.
+  C. Hasil Uji Coba (Blackbox, Ahli Media, Ahli Materi, Siswa).
+  D. Revisi Produk.
+  E. Kajian Produk Akhir.
+  F. Keterbatasan Penelitian.
+- BAB V: Simpulan dan Saran (A-C).
+
+
+============================================================
+8. FILE YANG UDAH DIKIRIM KE AI
+============================================================
+
+- Panduan Skripsi 2023.pdf
+- Skripsi Sheva, Farhan, Aulia, Fakhri (PDF).
+- Instrumen Ahli Materi, Ahli Media (PDF & DOCX).
+- Buku Panduan Pengguna (PDF).
+- Labsheet Praktikum (PDF).
+- Catatan Pinout (notes/pinout-labsheet.txt).
+- Draf BAB I, III, IV (.txt & .pdf).
+- Screenshot Trainer Kit & Stiker Tutup Koper.
+- Screenshot Chat Pak Yuwono.
+
+
+============================================================
+9. REFERENSI YANG UDAH DIKUMPULKAN
+============================================================
+
+- Wicaksono (2016) - Trainer Kit Sensor.
+- Nur & Suprianto (2016) - Trainer Kit Sensor Arduino.
+- Usman & Pratiwi (2022) - Trainer Multi-Sensor Arduino.
+- AlFaris et al. (2026) - Training Kit Multi Sensor Smart Relay.
+- Farhan (2026) - Virtual Smart Factory.
+- Aulia (2026) - Sensor Flex.
+- Sheva (2025) - Swerve Drive.
+- Fakhri (2026) - Buku Ajar OnShape.
+- Branch (2009) - Model ADDIE.
+- Sugiyono (2013) - Metode Penelitian R&D.
+- Arsyad (2011) - Media Pembelajaran.
+
+
+============================================================
+10. KUTIPAN YANG UDAH DIPAKAI DI LATAR BELAKANG
+============================================================
+
+- Galar & Kumar (2024) - Revolusi Industri 4.0.
+- Arsyad (2011) - Media Pembelajaran.
+- Miranda et al. (2022) - Pendidikan vokasi.
+- Wicaksono (2016) - Kesalahan merangkai.
+- Nurrita (2018) - Minat belajar.
+- Handoko (2020) - Trainer kit.
+- Usman & Pratiwi (2022) - Trainer multi-sensor.
+- Saraswati (2018) - Kemandirian belajar.
+
+
+============================================================
+11. PERTANYAAN YANG BELUM TERJAWAB
+============================================================
+
+- Apakah Pak Yuwono udah ACC instrumen validasinya?
+- Kapan jadwal pengambilan data asli ke Ahli dan Siswa?
+- Berapa hasil Cronbach's Alpha dari SPSS nanti?
+- Apakah perlu nambah 1 ahli media/materi lagi?
+- Siapa nama lengkap validator (Ahli Media & Ahli Materi) yang bakal ngisi?
+
+
+============================================================
+12. YANG PERLU DILANJUTKAN
+============================================================
+
+- Bikin Instrumen Respons Siswa.
+- Nunggu balasan chat Pak Yuwono.
+- Nge-print instrumen buat validasi.
+- Ngisi data asli di BAB IV (Tabel Validasi & Reliabilitas).
+- Nyusun BAB V (Simpulan & Saran).
+- Nyusun Daftar Pustaka & Lampiran.
+- Bikin Cover, Abstrak, Kata Pengantar.
+
+
+============================================================
+13. CATATAN PENTING LAINNYA
+============================================================
+
+- Format Naskah: Times New Roman 12pt, Spasi 2.0, Margin 4-3-4-3.
+- Gaya Sitasi: APA 7th Edition.
+- Aturan Penulisan: Semua istilah asing italic, bahasa baku.
+- Jangan lupa: Hapus semua catatan dummy (yang ada tulisan [HAPUS]) di BAB IV sebelum sidang.
+- GitHub: git status -> git add . -> git status -> git commit -m "..." -> git push origin master.
+- Link Drive Trainer Kit: https://drive.google.com/drive/folders/1vIf2iBgaDKbCMCZqgc0HqfWF8NWRMKVf?usp=drive_link
+
+============================================================
+END OF SUMMARY
+============================================================
