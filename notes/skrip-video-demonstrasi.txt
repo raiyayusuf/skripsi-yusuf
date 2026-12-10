@@ -1,0 +1,69 @@
+Skrip Video Demonstrasi Trainer Kit Multi Sensor Berbasis Arduino Uno
+
+Raiya Yusuf Priatmojo | NIM 22518244004 | Perkiraan durasi 10 sampai 12 menit
+
+Catatan penggunaan: Teks di bawah ditulis sebagai bahasa lisan, jadi boleh dibaca dengan gaya bicara sendiri. Bagian dalam [kurung siku] disesuaikan saat merekam. Setiap bagian diberi perkiraan durasi dan keterangan visual singkat supaya runtut saat pengambilan gambar. Hapus catatan ini sebelum dipakai.
+
+
+1. Pembukaan dan Salam (sekitar 30 detik)
+Visual: wajah pembicara di depan kamera, trainer kit tertutup di meja.
+Assalamu'alaikum warahmatullahi wabarakatuh. Selamat [pagi/siang/sore], Bapak dan Ibu validator yang saya hormati. Perkenalkan, nama saya Raiya Yusuf Priatmojo, mahasiswa Program Studi Pendidikan Teknik Mekatronika, Fakultas Teknik, Universitas Negeri Yogyakarta, dengan NIM 22518244004. Skripsi saya dibimbing oleh Bapak Dr. Yuwono Indro Hatmojo, S.Pd., M.Eng.
+
+
+2. Tujuan Video (sekitar 45 detik)
+Visual: judul skripsi tampil di layar, lalu trainer kit dibuka perlahan.
+Video ini adalah video demonstrasi media pembelajaran dari skripsi saya yang berjudul Pengembangan Trainer Kit Multi Sensor Berbasis Arduino Uno sebagai Media Pembelajaran Sensor dan Aktuator di Global Solusi Edukasi. Tujuan video ini ada dua. Pertama, memperkenalkan produk yang saya kembangkan, yaitu trainer kit, modul panduan, dan labsheet praktikum. Kedua, membantu Bapak dan Ibu ahli materi dan ahli media memahami isi dan cara kerja produk lebih dulu, sebelum memberikan penilaian melalui angket validasi. Dengan video ini, Bapak dan Ibu bisa melihat langsung bagaimana produk digunakan, tanpa harus datang ke lokasi.
+
+
+3. Latar Belakang Singkat (sekitar 1 menit)
+Visual: foto atau rekaman suasana kelas dan komponen elektronik yang masih terpisah.
+Saya melakukan penelitian ini di Global Solusi Edukasi, atau GSE, yaitu lembaga pelatihan teknologi non-formal di Yogyakarta. Salah satu kelasnya adalah Robot Inovasi, yang diikuti peserta didik jenjang menengah, dan saya sendiri bertugas sebagai mentor di kelas tersebut. Dari pengalaman mengajar dan observasi di kelas, saya menemukan beberapa masalah. Komponen praktikum masih terpisah-pisah, sehingga peserta didik harus merakitnya satu per satu ke breadboard. Proses ini memakan waktu sekitar 15 sampai 20 menit dari durasi kelas yang hanya 60 sampai 90 menit. Selain itu, kesalahan penyambungan bisa merusak komponen, dan belum ada modul maupun labsheet yang terstruktur sebagai panduan praktikum. Karena itu, saya mengembangkan trainer kit multi sensor dengan konsep plug-and-play, yaitu komponen sensor dan aktuatornya sudah terpasang permanen pada papan, sehingga peserta didik tinggal menghubungkan kabel jumper sesuai panduan dan bisa langsung fokus ke praktikum.
+
+
+4. Gambaran Umum Produk (sekitar 30 detik)
+Visual: trainer kit, modul, dan labsheet disusun berdampingan di meja.
+Produk yang saya kembangkan terdiri dari tiga bagian yang saling melengkapi. Bagian pertama adalah trainer kit multi sensor berbasis Arduino Uno. Bagian kedua adalah modul panduan pembelajaran, yang berisi pengenalan alat dan teori dasar. Bagian ketiga adalah labsheet praktikum, yang berisi langkah kerja percobaan. Selanjutnya, saya jelaskan satu per satu.
+
+
+5. Mengenal Trainer Kit (sekitar 2 menit)
+Visual: kamera bergerak dari luar koper ke bagian dalam, lalu menyorot tiap area papan.
+Mari kita mulai dari trainer kit. Trainer kit ini dikemas dalam hardcase aluminium berbentuk koper, dengan ukuran sekitar 29 sentimeter kali 20,5 sentimeter kali 9 sentimeter, sehingga mudah dibawa dan komponennya terlindung. Di bagian dalam, seluruh komponen dipasang pada papan akrilik. Di bagian tutup, ada stiker keterangan yang menunjukkan nama setiap blok komponen beserta zona warnanya.
+Di papan, ada dua bagian pengendali. Yang pertama adalah Arduino Uno R3 sebagai otak sistem, yang memproses data dari sensor dan memberi perintah ke komponen keluaran. Yang kedua adalah project board atau breadboard, yang bisa dipakai untuk percobaan tambahan dan sebagai jalur daya 5 volt dan ground. Daya seluruh perangkat berasal dari kabel USB yang dihubungkan ke laptop, dengan tegangan 5 volt.
+Komponen pada trainer kit dikelompokkan dalam blok bernomor 1 sampai 15, dan setiap blok punya deretan pin header sebagai titik sambung. Seluruh kabel dari modul sudah dirapikan di bawah papan, sehingga peserta didik tidak perlu menyolder dan tidak melihat kabel yang berantakan.
+Ada sepuluh sensor dan input. Pertama, push button, yaitu empat tombol tekan. Kedua, sensor LDR untuk mendeteksi intensitas cahaya. Ketiga, sensor ultrasonik HC-SR04 untuk mengukur jarak. Keempat, sensor IR obstacle untuk mendeteksi halangan. Kelima, sensor DHT22 untuk mengukur suhu dan kelembapan. Keenam, sensor PIR HC-SR501 untuk mendeteksi gerakan. Ketujuh, sensor gas MQ-6. Kedelapan, sensor rain drop untuk mendeteksi air hujan. Kesembilan, sensor flame detector untuk mendeteksi api. Dan kesepuluh, modul RFID RC522 untuk membaca kartu.
+Selain itu, ada lima komponen keluaran atau aktuator. Pertama, LED indikator dengan lima warna, yaitu putih, biru, hijau, kuning, dan merah. Kedua, LED RGB yang bisa menghasilkan berbagai warna. Ketiga, passive buzzer untuk menghasilkan bunyi dan nada. Keempat, LCD I2C 16 kali 2 untuk menampilkan teks dan angka. Kelima, motor servo MG90S yang bisa diputar ke sudut tertentu.
+Pada stiker, zona warna dibuat supaya peserta didik langsung tahu tegangan kerja tiap komponen. Area hitam adalah area kontroler, yaitu Arduino dan project board. Area hijau adalah area keluaran. Area merah adalah sensor yang bekerja pada 5 volt, dan area biru khusus untuk modul RFID yang hanya boleh menggunakan 3,3 volt dan tidak boleh dihubungkan ke 5 volt.
+
+
+6. Cara Menggunakan Trainer Kit (sekitar 1,5 menit)
+Visual: layar laptop dan tangan yang mencolok kabel jumper, ditunjukkan langkah demi langkah.
+Sekarang kita lihat cara menggunakannya. Prosedurnya sama untuk semua percobaan. Pertama, siapkan laptop yang sudah terpasang Arduino IDE dan library pendukungnya. Kedua, sambungkan Arduino Uno ke laptop dengan kabel USB, lalu pilih jenis board Arduino Uno dan port yang sesuai di Arduino IDE. Ketiga, lakukan wiring, yaitu menghubungkan kabel jumper dari pin pada blok komponen ke pin Arduino atau ke jalur daya pada project board, sesuai tabel wiring di labsheet. Tabel ini sengaja dibuat per kabel, dengan kolom dari mana dan ke mana, supaya peserta didik tidak salah sambung. Keempat, ketik atau salin program dari labsheet, lalu tekan Verify untuk memeriksa, dan Upload untuk mengirim program ke Arduino. Kelima, amati hasilnya pada komponen keluaran dan pada Serial Monitor, lalu catat di tabel pengamatan.
+Sebagai contoh, saya demonstrasikan percobaan pertama pada Labsheet 1, yaitu LED berkedip. Saya hubungkan satu kabel dari pin ground Arduino ke pin ground pada blok LED indikator, lalu satu kabel dari pin digital 2 ke pin LED putih. Setelah program diunggah, LED putih menyala satu detik, mati satu detik, dan terus berulang. [Tunjukkan LED berkedip ke kamera, lalu tunjukkan satu perubahan nilai delay agar kedipan menjadi lebih cepat.] Hanya dengan dua kabel dan satu program, peserta didik sudah bisa melihat hasil praktik pertamanya tanpa perlu merakit komponen dari awal.
+
+
+7. Modul Panduan Pembelajaran (sekitar 45 detik)
+Visual: halaman modul dibuka dan digeser, menunjukkan gambar komponen dan tabel.
+Berikutnya adalah modul panduan pembelajaran. Modul ini bersifat umum dan informatif, dan terdiri dari lima bab serta glosarium. Bab satu berisi pendahuluan, capaian pembelajaran, pengenalan trainer kit, dan spesifikasi produk. Bab dua berisi dasar teori sensor, aktuator, Arduino Uno, serta penjelasan sepuluh sensor dan lima keluaran. Bab tiga membahas pengenalan komponen dan software, mulai dari instalasi Arduino IDE sampai struktur dasar pemrograman. Bab empat berisi keselamatan kerja, perawatan alat, dan troubleshooting. Bab lima berisi prosedur penggunaan trainer kit dan panduan membaca labsheet. Di bagian akhir ada glosarium yang menjelaskan istilah-istilah teknis supaya mudah dipahami peserta didik.
+
+
+8. Labsheet Praktikum (sekitar 3 menit)
+Visual: halaman awal tiap labsheet muncul bergantian, dengan komponen yang dipakai disorot pada papan.
+Kalau modul bersifat umum, labsheet bersifat teknis dan operasional. Ada tujuh labsheet dengan total 20 percobaan, dan setiap labsheet dirancang untuk satu pertemuan. Struktur labsheet seragam. Isinya meliputi kompetensi dan sub kompetensi, dasar teori ringkas, alat dan bahan, keselamatan kerja, langkah kerja yang berisi tabel wiring dan kode program, tabel pengamatan, serta pertanyaan diskusi. Percobaannya disusun bertingkat, dari dasar sampai integrasi beberapa komponen.
+Labsheet 1 berjudul Dasar Arduino dan Output Digital. Komponen utamanya adalah LED indikator dan LED RGB. Di labsheet ini peserta didik juga belajar menginstal Arduino IDE, lalu mencoba LED berkedip, lampu berjalan, dan mengatur warna LED RGB dengan PWM.
+Labsheet 2 berjudul Input Digital dan Keluaran Suara. Komponen utamanya push button dan buzzer. Peserta didik belajar membaca status tombol, mengendalikan buzzer dengan tombol memakai logika if-else, dan membuat piano mini dengan empat nada.
+Labsheet 3 berjudul Aktuator Gerak dan Tampilan Data. Komponen utamanya motor servo dan LCD I2C. Peserta didik mengatur sudut servo, menampilkan teks di LCD, lalu menggabungkan keduanya.
+Labsheet 4 berjudul Sensor Lingkungan dan Cuaca. Komponen utamanya sensor LDR dan sensor rain drop. Peserta didik membaca nilai sensor analog, mengukur nilai kalibrasinya, lalu mengubahnya menjadi persentase cahaya dan persentase air, yang ditampilkan di LCD.
+Labsheet 5 berjudul Sensor Jarak, Gerak, dan Halangan. Komponen utamanya sensor ultrasonik, sensor PIR, dan sensor IR obstacle. Peserta didik mengukur jarak, mendeteksi gerakan, dan mendeteksi halangan, dan pada percobaan terakhir menambahkan buzzer sebagai peringatan.
+Labsheet 6 berjudul Pemantauan Lingkungan dan Peringatan Dini. Komponen utamanya sensor DHT22, sensor gas MQ-6, dan sensor flame. Peserta didik memantau suhu dan kelembapan, mendeteksi gas dan api, lalu membuat sistem peringatan dini yang mengaktifkan LED dan buzzer ketika kondisi berbahaya terdeteksi.
+Labsheet 7 berjudul Kontrol Akses dan Integrasi Sistem. Komponen utamanya modul RFID, ditambah servo, LCD, dan buzzer. Peserta didik membaca nomor identitas kartu, lalu membuat sistem pengunci pintu sederhana, atau smart door lock, di mana kartu yang dikenal membuka pintu dan kartu yang tidak dikenal ditolak.
+[Opsional: tunjukkan demo singkat Labsheet 7. Kartu yang terdaftar ditempelkan ke modul RFID, LCD menampilkan Akses Diterima, buzzer berbunyi singkat, dan servo bergerak membuka. Lalu kartu lain ditempelkan, LCD menampilkan Akses Ditolak, buzzer berbunyi lebih rendah, dan servo tetap terkunci.]
+
+
+9. Keselamatan Kerja (sekitar 1 menit)
+Visual: stiker keselamatan pada tutup koper, lalu ditampilkan bagian keselamatan kerja di modul.
+Keselamatan kerja menjadi perhatian penting, walaupun trainer kit ini hanya memakai daya USB 5 volt. Ada beberapa aturan utama. Pertama, selalu cabut kabel USB sebelum memasang atau mengganti kabel jumper. Kedua, jangan pernah menghubungkan pin VCC langsung ke pin ground, karena akan menyebabkan korsleting. Ketiga, perhatikan zona warna pada stiker, terutama modul RFID yang hanya boleh dihubungkan ke 3,3 volt, bukan 5 volt, karena bisa merusak modul. Keempat, pastikan tangan dalam keadaan kering, dan teteskan air hanya pada papan sensor rain drop, jauh dari kabel, LCD, dan Arduino. Kelima, saat menguji sensor gas dan sensor api, lakukan dari jarak aman, jangan menyalakan api di dekat sumber gas, dan lakukan dengan pendampingan mentor. Keenam, jangan menyentuh bagian bawah papan saat alat menyala, dan jika tercium bau gosong atau terlihat asap, segera cabut kabel USB dan minta bantuan mentor. Setelah selesai, rapikan kabel jumper dan simpan trainer kit di dalam kopernya, di tempat yang kering.
+
+
+10. Penutup dan Permohonan Validasi (sekitar 45 detik)
+Visual: pembicara kembali menghadap kamera, trainer kit, modul, dan labsheet terlihat di belakang.
+Demikian gambaran umum trainer kit multi sensor, modul panduan, dan labsheet praktikum yang telah saya kembangkan. Produk ini saya harapkan dapat membantu peserta didik kelas Robot Inovasi memahami konsep sensor dan aktuator melalui praktik langsung, dengan waktu persiapan yang lebih efisien. Melalui video ini, saya memohon kesediaan Bapak dan Ibu ahli materi dan ahli media untuk menilai modul, labsheet, dan trainer kit ini melalui angket validasi yang telah saya sampaikan. Seluruh kritik dan saran dari Bapak dan Ibu akan sangat berharga bagi saya untuk menyempurnakan produk. Atas perhatian dan waktunya, saya ucapkan terima kasih. Wassalamu'alaikum warahmatullahi wabarakatuh.
